@@ -1,0 +1,22 @@
+name: Bug report
+description: Something doesn't build or doesn't look right.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you get instead? Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevant part of config.yml
+      description: Remove any personal data you don't want to share.
+      render: yaml
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: e.g. iPhone 15, Safari 18

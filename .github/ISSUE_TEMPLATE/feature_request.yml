@@ -1,0 +1,11 @@
+name: Feature or template idea
+description: Suggest an improvement or a new template.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the problem it solves for people using Persona at events.
+    validations:
+      required: true

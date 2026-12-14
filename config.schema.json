@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/manchilop/persona/config.schema.json",
+  "title": "Persona configuration",
+  "description": "Everything Persona needs to build your card. Edit config.yml; this schema validates it at build time and powers autocompletion in editors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["template", "profile"],
+  "properties": {
+    "template": {
+      "description": "Visual template for your card.",
+      "type": "string",
+      "enum": ["minimal", "professional", "creative"]
+    },
+    "site": {
+      "description": "Site-wide settings.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lang": {
+          "description": "Language of the interface labels and the <html lang> attribute.",
+          "type": "string",
+          "enum": ["en", "es"]
+        },
+        "url": {
+          "description": "Public URL of the site (e.g. https://example.com/). Optional: on GitHub Actions it is detected automatically. Needed for link previews (Open Graph) when building elsewhere.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "credit": {
+          "description": "Show a small 'Made with Persona' link in the footer.",
+          "type": "boolean"
+        }
+      }
+    },
+    "profile": {
+      "description": "Who you are.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["first_name"],
+      "properties": {
+        "first_name": { "description": "Given name.", "type": "string", "minLength": 1 },
+        "last_name": { "description": "Family name(s).", "type": "string" },
+        "title": { "description": "Job title, e.g. 'Software Engineer'.", "type": "string" },
+        "company": { "description": "Company or organization.", "type": "string" },
+        "location": { "description": "City and/or country.", "type": "string" },
+        "bio": { "description": "One or two sentences about you.", "type": "string" },
+        "avatar": {
+          "description": "Path to your photo, relative to config.yml (.jpg, .jpeg, .png or .webp). Square, ~400x400 px, under 100 KB is ideal. Leave empty to show your initials.",
+          "type": "string",
+          "pattern": "^$|\\.(jpe?g|png|webp)$"
+        }
+      }
+    },
+    "contact": {
+      "description": "Contact details included in the downloadable contact card (vCard). All optional. Remember: this file is public.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "email": { "description": "Email address.", "type": "string", "format": "email" },
+        "phone": {
+          "description": "Phone number in international format, e.g. +34 600 000 000.",
+          "type": "string",
+          "pattern": "^\\+?[0-9 ().-]{6,20}$"
+        },
+        "website": {
+          "description": "Personal website.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        }
+      }
+    },
+    "links": {
+      "description": "Profiles and links. Mark one or two as 'featured' to show them as big buttons.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "url"],
+        "properties": {
+          "type": {
+            "description": "Decides the icon and default label.",
+            "type": "string",
+            "enum": ["linkedin", "github", "x", "instagram", "youtube", "calendar", "website", "link"]
+          },
+          "url": { "description": "Full URL.", "type": "string", "format": "uri", "pattern": "^https?://" },
+          "label": { "description": "Custom label (defaults to the type's name).", "type": "string" },
+          "featured": { "description": "Show as a prominent button next to 'Save contact'.", "type": "boolean" }
+        }
+      }
+    },
+    "theme": {
+      "description": "Visual tweaks shared by all templates.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accent": {
+          "description": "Accent color as hex, e.g. '#2563eb'. Text on it is picked automatically for contrast.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        }
+      }
+    }
+  }
+}
