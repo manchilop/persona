@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=./config.schema.json
+#
+# This is the only file you need to edit.
+# Push to `main` and GitHub Actions rebuilds and deploys your card.
+# ⚠️  This repository is public: only add details you are happy to share.
+
+template: minimal # minimal | professional | creative
+
+site:
+  lang: en # en | es
+  credit: true
+
+profile:
+  first_name: Ada
+  last_name: Lovelace
+  title: Software Engineer
+  company: Analytical Engines Ltd.
+  location: London, UK
+  bio: I write programs for machines that don't exist yet. Let's talk about compilers, coffee and open source.
+  avatar: "" # e.g. assets/avatar.jpg — empty shows your initials
+
+contact:
+  email: ada@example.com
+  phone: "+44 20 0000 0000"
+  website: https://example.com
+
+links:
+  - type: linkedin
+    url: https://www.linkedin.com/in/your-handle
+    featured: true
+  - type: github
+    url: https://github.com/your-handle
+  - type: calendar
+    url: https://cal.com/your-handle
+    label: Book a meeting
+
+theme:
+  accent: "#2563eb"
