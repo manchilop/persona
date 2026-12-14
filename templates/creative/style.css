@@ -1,0 +1,215 @@
+/* Template: creative */
+
+:root {
+  --bg: #faf7f2;
+  --fg: #141218;
+  --muted: #5f5a66;
+  --glass: rgb(255 255 255 / 0.62);
+  --glass-line: rgb(20 18 24 / 0.08);
+  --chip: rgb(255 255 255 / 0.75);
+  --rounded: ui-rounded, 'SF Pro Rounded', 'Segoe UI Variable Display', system-ui, sans-serif;
+  --c1: var(--accent);
+  --c2: color-mix(in oklch, var(--accent), #ff3d8b 60%);
+  --c3: color-mix(in oklch, var(--accent), #ffb020 60%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e0c12;
+    --fg: #f6f3fb;
+    --muted: #b3acc0;
+    --glass: rgb(26 22 34 / 0.6);
+    --glass-line: rgb(255 255 255 / 0.08);
+    --chip: rgb(255 255 255 / 0.06);
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  padding: clamp(2rem, 8vh, 5rem) 1.25rem 0;
+  overflow-x: hidden;
+}
+
+/* Floating gradient blobs */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  filter: blur(60px);
+  opacity: 0.55;
+}
+
+.backdrop span {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  animation: float 22s ease-in-out infinite alternate;
+}
+
+.backdrop span:nth-child(1) {
+  background: var(--c1);
+  top: -25vmax;
+  left: -20vmax;
+}
+
+.backdrop span:nth-child(2) {
+  background: var(--c2);
+  top: 10vmax;
+  right: -30vmax;
+  animation-delay: -7s;
+}
+
+.backdrop span:nth-child(3) {
+  background: var(--c3);
+  bottom: -35vmax;
+  left: 0;
+  animation-delay: -14s;
+}
+
+@keyframes float {
+  to {
+    transform: translate(8vmax, 6vmax) scale(1.15);
+  }
+}
+
+.stage {
+  width: 100%;
+  max-width: 28rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.avatar {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 1.75rem;
+  transform: rotate(-5deg);
+  box-shadow:
+    0 0 0 4px var(--bg),
+    0 0 0 7px var(--accent);
+  margin: 0 0 1.75rem 0.5rem;
+  font-family: var(--rounded);
+  font-size: 2.25rem;
+}
+
+.greeting {
+  font-family: var(--rounded);
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.name {
+  font-family: var(--rounded);
+  font-size: clamp(2.75rem, 13vw, 4.25rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.name span {
+  display: block;
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.meta {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border-radius: 1.75rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+.bio {
+  font-size: 1.0625rem;
+}
+
+.btn {
+  border-radius: 999px;
+  font-family: var(--rounded);
+}
+
+.btn-primary {
+  box-shadow: 0 8px 24px -8px var(--accent);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.btn-ghost {
+  border-color: var(--glass-line);
+  background: var(--chip);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chips .link {
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: var(--chip);
+  border: 1px solid var(--glass-line);
+  font-family: var(--rounded);
+  font-size: 0.9375rem;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.chips .link:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.chips .link-detail {
+  display: none;
+}
+
+.chips .icon {
+  width: 1.125em;
+  height: 1.125em;
+}
+
+.credit {
+  color: var(--muted);
+}
