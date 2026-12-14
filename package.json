@@ -1,0 +1,24 @@
+{
+  "name": "persona",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A tap-to-connect personal card for NFC tags. Edit one YAML file, get a fast static page with a one-tap 'Save contact' button, deployed on GitHub Pages.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Manuel Chica López",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manchilop/persona.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  }
+}
