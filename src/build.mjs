@@ -3,6 +3,8 @@ import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadConfig } from './config.mjs';
 import { escapeHtml } from './html.mjs';
+import { qrMatrix, qrPng, qrSvg } from './qr.mjs';
+import { renderQrPage } from './qr-page.mjs';
 import { createVCard } from './vcard.mjs';
 import { createViewModel } from './view-model.mjs';
 
@@ -12,6 +14,17 @@ const VCARD_PHOTO_TYPES = { '.jpg': 'JPEG', '.jpeg': 'JPEG', '.png': 'PNG' };
 
 function favicon(vm) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${vm.accent}"/><text x="32" y="32" dy=".35em" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="26" font-weight="700" fill="${vm.onAccent}">${escapeHtml(vm.initials)}</text></svg>\n`;
+}
+
+/** The QR code of the card's URL as qr.svg and qr.png, and the page that shows it at qr/. */
+async function writeQr(vm, outDir) {
+  const matrix = qrMatrix(vm.pageUrl);
+  await mkdir(join(outDir, 'qr'), { recursive: true });
+  await Promise.all([
+    writeFile(join(outDir, 'qr.svg'), qrSvg(matrix, { title: vm.pageUrl })),
+    writeFile(join(outDir, 'qr.png'), qrPng(matrix)),
+    writeFile(join(outDir, 'qr', 'index.html'), renderQrPage(vm, qrSvg(matrix))),
+  ]);
 }
 
 /**
@@ -64,7 +77,9 @@ export async function build({
   }
 
   if (!vm.pageUrl) {
-    warnings.push('No site URL known (set site.url or SITE_URL): link previews on LinkedIn/WhatsApp will lack URL and image.');
+    warnings.push(
+      'No site URL known (set site.url or SITE_URL): link previews on LinkedIn/WhatsApp will lack URL and image, and the QR page (qr/) is not generated.',
+    );
   }
 
   const { default: render } = await import(pathToFileURL(join(templateDir, 'template.mjs')).href);
@@ -79,6 +94,7 @@ export async function build({
     writeFile(join(outDir, 'contact.vcf'), createVCard(vm, { photo })),
     writeFile(join(outDir, 'favicon.svg'), favicon(vm)),
     copyFile(join(PROJECT_ROOT, 'static', 'share.js'), join(outDir, 'share.js')),
+    vm.pageUrl && writeQr(vm, outDir),
   ]);
 
   return { outDir, template: config.template, warnings };

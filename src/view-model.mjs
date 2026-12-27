@@ -119,6 +119,7 @@ export function createViewModel(config, { siteUrl } = {}) {
     pageUrl,
     pageTitle: headline ? `${name} — ${headline}` : name,
     description: clean(p.bio) ?? headline ?? name,
+    slug: slugify(name) || 'contact',
     vcardFilename: `${slugify(name) || 'contact'}.vcf`,
     // Filled in by the build once assets are processed:
     avatar: undefined,

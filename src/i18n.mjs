@@ -10,6 +10,10 @@ export const messages = {
     phone: 'Phone',
     website: 'Website',
     madeWith: 'Made with',
+    qrScan: 'Scan to open my card',
+    qrAlt: 'QR code that opens',
+    downloadPng: 'Save image',
+    downloadSvg: 'Print version (SVG)',
   },
   es: {
     greeting: 'Hola, soy',
@@ -21,6 +25,10 @@ export const messages = {
     phone: 'Teléfono',
     website: 'Web',
     madeWith: 'Hecho con',
+    qrScan: 'Escanea para ver mi tarjeta',
+    qrAlt: 'Código QR que abre',
+    downloadPng: 'Guardar imagen',
+    downloadSvg: 'Versión para imprimir (SVG)',
   },
 };
 
