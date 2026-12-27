@@ -12,6 +12,7 @@ Edit one YAML file. GitHub Actions builds and deploys it to GitHub Pages. No fra
 ## Features
 
 - **One-tap "Save contact"**: generates a vCard (`.vcf`) with your photo, which iOS and Android import directly into the address book.
+- **QR code page** at `/qr/`: a big, sharp code to show from your phone, screenshot or save as an image, for people with NFC turned off.
 - **Three templates**: `minimal`, `professional` and `creative`, with automatic dark mode.
 - **One config file** with validation and autocompletion in VS Code, from a JSON Schema.
 - **Good link previews** on LinkedIn, WhatsApp and Slack: Open Graph tags are rendered at build time, not by JavaScript.
@@ -66,8 +67,21 @@ You don't need a `CNAME` file: deployment through Actions takes the domain from 
 Tips:
 
 - **Write your final URL.** Once locked and handed out, a tag can't be changed. If you might move to a custom domain later, set the domain up first.
-- **Add a QR code** with the same URL for people with NFC turned off.
+- **Keep the QR page handy** for people with NFC turned off: see below.
 - iPhones read NFC tags natively (iPhone XS and newer); on Android, NFC must be enabled.
+
+## QR code
+
+Every build also creates a QR code of your card's URL:
+
+- **`/qr/`** (e.g. `https://<your-username>.github.io/<repository>/qr/`): a page with your photo or initials, your name, the code as large as the screen allows and the link it opens. Bookmark it or add it to your home screen, and show it when someone can't tap the NFC tag. The code always sits on a white card, even in dark mode, so phones scan it reliably, and the screen stays on while it is shown. A screenshot of the card makes a clean image to share.
+- **Save image** (PNG, over 1000 px, goes straight to a phone's photos) and **Print version** (SVG, sharp at any size) links below the card.
+
+Tips:
+
+- **Print it at least 2 cm wide** and test it with a couple of phones before ordering stickers or cards.
+- **Set your final URL first**, as with the NFC tag: a printed code can't be changed.
+- The QR is only generated when the public URL is known, which on GitHub Actions is always. To preview it locally, set `site.url` in `config.yml`.
 
 ## Local development
 
@@ -88,7 +102,9 @@ config.yml ──► validate (config.schema.json) ──► view model ──�
                                                                              ├─ style.css
                                                                              ├─ contact.vcf
                                                                              ├─ favicon.svg
-                                                                             └─ share.js
+                                                                             ├─ share.js
+                                                                             ├─ qr.svg, qr.png
+                                                                             └─ qr/index.html
 ```
 
 ```
@@ -101,7 +117,7 @@ config.yml ──► validate (config.schema.json) ──► view model ──�
 └── tests/                # node:test suites, no test framework needed
 ```
 
-The only runtime dependency is [`yaml`](https://github.com/eemeli/yaml). HTML is produced with a tagged-template helper that **escapes every interpolated value by default**, and URLs are restricted to `http(s)`, so data from `config.yml` can't inject markup or `javascript:` links.
+The only dependencies are [`yaml`](https://github.com/eemeli/yaml) and [`uqr`](https://github.com/unjs/uqr), both used at build time only: the generated site ships no third-party code. HTML is produced with a tagged-template helper that **escapes every interpolated value by default**, and URLs are restricted to `http(s)`, so data from `config.yml` can't inject markup or `javascript:` links.
 
 ## Contributing
 

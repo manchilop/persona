@@ -51,11 +51,32 @@ describe('build', () => {
       assert.match(vcard, /EMAIL;TYPE=INTERNET,PREF:ada@example\.com/);
       assert.match(vcard, /END:VCARD\r\n$/);
 
-      for (const file of ['style.css', 'share.js', 'favicon.svg']) {
+      for (const file of ['style.css', 'share.js', 'favicon.svg', 'qr.svg', 'qr.png']) {
         await assert.doesNotReject(readFile(join(outDir, file)));
       }
+
+      const qrPage = await readFile(join(outDir, 'qr', 'index.html'), 'utf8');
+      assert.match(qrPage, /<html lang="es"/);
+      assert.match(qrPage, /<h1 id="qr-name">Ada &lt;Lovelace&gt;<\/h1>/, 'user data must be escaped');
+      assert.match(qrPage, /avatar--initials" aria-hidden="true">A&lt;<\/div>/);
+      assert.match(qrPage, /wakeLock/);
+      assert.match(qrPage, /<a class="url" href="\.\.\/">ada\.github\.io\/persona<\/a>/);
+      assert.match(qrPage, /<link rel="canonical" href="https:\/\/ada\.github\.io\/persona\/qr\/">/);
+      assert.match(qrPage, /href="\.\.\/qr\.png" download="ada-lovelace-qr\.png"/);
+      assert.match(qrPage, /<svg [^>]*viewBox=/);
+      assert.match(qrPage, /Hecho con Persona/);
     });
   }
+
+  it('skips the QR when the public URL is unknown, with a warning', async () => {
+    const configPath = join(dir, 'no-url.yml');
+    const outDir = join(dir, 'no-url');
+    await writeFile(configPath, 'template: minimal\nprofile:\n  first_name: Ada\n');
+    const { warnings } = await build({ configPath, outDir, siteUrl: '' });
+    assert.ok(warnings.some((w) => w.includes('qr/')));
+    await assert.rejects(readFile(join(outDir, 'qr', 'index.html')));
+    await assert.rejects(readFile(join(outDir, 'qr.png')));
+  });
 
   it('fails with a readable error for an invalid config', async () => {
     const configPath = join(dir, 'invalid.yml');
