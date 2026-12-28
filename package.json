@@ -1,6 +1,6 @@
 {
   "name": "persona",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "A tap-to-connect personal card for NFC tags. Edit one YAML file, get a fast static page with a one-tap 'Save contact' button, deployed on GitHub Pages.",
   "type": "module",
