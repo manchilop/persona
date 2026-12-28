@@ -44,7 +44,7 @@ You don't need a `CNAME` file: deployment through Actions takes the domain from 
 
 ## NFC tag
 
-1. Get **NTAG215** or **NTAG216** stickers or cards. They are cheap and work with every NFC phone.
+1. Get **NTAG213** (or any NTAG21x) stickers or cards: 144 bytes is plenty for a URL, and they work with every NFC phone. Avoid MIFARE Classic, which iPhones can't read.
 2. With an app such as *NFC Tools* (iOS/Android), write a single **URL record** with your page's address.
 3. **Lock the tag** (make it read-only) so nobody can overwrite it with a malicious link.
 
